@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conduit Nostr Kinds</title>
+<meta name="description" content="Every Nostr event kind Conduit's core-commerce code reads, writes or references, what each is for, and where the code lives.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: one reading column; a summary strip, a filter bar, then one table per protocol area. Rows read like a protocol registry. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #17202b;
+  --muted: #5a6675;
+  --line: #dde2e8;
+  --accent: #1f6f8b;
+  --accent-soft: #e3f0f4;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --off: #6d6f86;
+  --off-soft: #ececf3;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #161d25; --fg: #e4e9ef; --muted: #98a4b3; --line: #29333e;
+    --accent: #6cc0dc; --accent-soft: #15303a; --warn: #e8b25c; --warn-soft: #382a14;
+    --off: #a9abc4; --off-soft: #262838; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #161d25; --fg: #e4e9ef; --muted: #98a4b3; --line: #29333e;
+  --accent: #6cc0dc; --accent-soft: #15303a; --warn: #e8b25c; --warn-soft: #382a14;
+  --off: #a9abc4; --off-soft: #262838; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  font-size: 15px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: flex; flex-direction: column; gap: 32px;
+}
+header { display: flex; flex-direction: column; gap: 10px; max-width: 72ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-head); font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-head); font-size: 21px; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); font-size: 16px; }
+code, .mono { font-family: var(--font-mono); font-size: .88em; }
+
+.summary { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.stat { flex: 1 1 150px; background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--font-mono); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls label { font-size: 13px; color: var(--muted); }
+#q {
+  flex: 1 1 260px; min-width: 0; font: inherit; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px;
+}
+#q:focus-visible, .chip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip-btn {
+  font: 500 13px var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.chip-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+#count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+section.group { display: flex; flex-direction: column; gap: 12px; }
+.group-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.group-head small { color: var(--muted); font-size: 13px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; min-width: 900px; table-layout: fixed; }
+th:nth-child(1) { width: 92px; } th:nth-child(2) { width: 19%; } th:nth-child(3) { width: 140px; } th:nth-child(5) { width: 30%; }
+.legend i { font-style: normal; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td.kind { font-family: var(--font-mono); font-weight: 600; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--accent); width: 1%; }
+td.kind .sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+td.name { font-weight: 600; width: 15%; }
+td.nip { font-family: var(--font-mono); font-size: 13px; }
+td.use { width: 40%; }
+td.files { font-family: var(--font-mono); font-size: 12px; color: var(--muted); word-break: break-word; width: 26%; }
+td.files div + div { margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { font-size: 11px; font-weight: 600; letter-spacing: .03em; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.t-registry { background: var(--accent-soft); color: var(--accent); }
+.t-literal { background: var(--warn-soft); color: var(--warn); }
+.t-library { background: var(--off-soft); color: var(--off); }
+.t-tagonly { background: var(--off-soft); color: var(--off); }
+.t-readonly { background: var(--off-soft); color: var(--off); }
+.t-unused { background: var(--warn-soft); color: var(--warn); }
+
+.notes { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; max-width: 900px; }
+.notes ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+footer { color: var(--muted); font-size: 13px; }
+#empty { color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+td.files a { color: var(--muted); text-decoration: none; }
+td.files a:hover { color: var(--accent); text-decoration: underline; }
+td.files details { margin-top: 6px; }
+td.files summary { cursor: pointer; color: var(--accent); font-family: var(--font-body); font-size: 12px; }
+td.files details div { margin-top: 2px; }
+.t-new { background: var(--warn-soft); color: var(--warn); }
+.t-removed { background: var(--off-soft); color: var(--off); }
+tr.is-removed td { opacity: .6; }
+.needs { color: var(--warn); font-style: italic; }
+.src { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 13px; }
+.src b { color: var(--fg); font-weight: 500; }
+#error { color: var(--warn); }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Conduit · protocol reference</div>
+    <h1>Nostr kinds used in core-commerce</h1>
+    <p class="lede">Every Nostr event kind Conduit's <a href="https://github.com/conduit-BTC/core-commerce">core-commerce</a> code reads, writes or references, what it's used for, and where the code lives. A scheduled scan of the repository keeps this list current.</p>
+    <div class="src" id="src"></div>
+  </header>
+
+  <div class="summary" id="summary" aria-label="Summary"></div>
+
+  <div class="legend" aria-label="Legend">
+    <span><i class="tag t-registry">registry</i> named in the kind registry</span>
+    <span><i class="tag t-literal">plain number</i> written as a number in code</span>
+    <span><i class="tag t-library">library</i> comes from a dependency</span>
+    <span><i class="tag t-readonly">read only</i> never published</span>
+    <span><i class="tag t-tagonly">tag only</i> only in tags or addresses</span>
+    <span><i class="tag t-unused">unused</i> in the registry, no code uses it</span>
+  </div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter by kind, name, NIP or file" autocomplete="off" aria-label="Filter kinds">
+    <button class="chip-btn" aria-pressed="true" data-f="all">All</button>
+    <button class="chip-btn" aria-pressed="false" data-f="literal">Plain numbers</button>
+    <button class="chip-btn" aria-pressed="false" data-f="cleanup">Clean-up candidates</button>
+    <span id="count"></span>
+  </div>
+
+  <div id="groups"><p class="lede">Loading kinds…</p></div>
+  <p id="empty" hidden>No kinds match that filter.</p>
+  <p id="error" hidden></p>
+
+  <section class="notes" id="notes" hidden>
+    <h2>Clean-up candidates</h2>
+    <ul id="cleanup"></ul>
+  </section>
+
+  <footer>Kinds come from <code>packages</code>, <code>apps</code> and <code>templates</code>, excluding tests. Source and scanner: <a href="https://github.com/conduit-BTC/kinds-in-conduit">conduit-BTC/kinds-in-conduit</a>.</footer>
+</div>
+
+<script>
+const TAG_LABEL = { registry: "registry", literal: "plain number", library: "library", readonly: "read only", tagonly: "tag only", unused: "unused", new: "needs review", removed: "no longer found" };
+const SHORT = p => p.replace(/^packages\/core\/src\//, "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let DATA = null, filter = "all";
+
+function tagsFor(e) {
+  const d = e.detected || { via: [], registryName: null };
+  const t = [];
+  if (e.needsReview) t.push("new");
+  if (e.status === "removed") t.push("removed");
+  if (d.registryName) t.push("registry");
+  if (d.via.includes("literal")) t.push("literal");
+  if (e.library || d.via.includes("library")) t.push("library");
+  if (e.readOnly) t.push("readonly");
+  if (e.tagOnly) t.push("tagonly");
+  if (e.status === "unused") t.push("unused");
+  return t;
+}
+const isCleanup = e => { const t = tagsFor(e); return t.includes("literal") || t.includes("unused") || t.includes("tagonly") || t.includes("new") || t.includes("removed"); };
+
+function link(path, line) {
+  const s = DATA.source || {};
+  if (!s.repo || !s.commit) return esc(SHORT(path));
+  const dir = path.endsWith("/");
+  const url = `https://github.com/${s.repo}/${dir ? "tree" : "blob"}/${s.commit}/${path.replace(/\/$/, "")}${line ? "#L" + line : ""}`;
+  return `<a href="${esc(url)}">${esc(SHORT(path))}${line ? ":" + line : ""}</a>`;
+}
+
+function filesCell(e) {
+  const main = (e.mainFiles || []).map(p => `<div>${link(p)}</div>`).join("");
+  const files = (e.detected && e.detected.files) || [];
+  if (!files.length) return main || "<div>—</div>";
+  const all = files.map(f => `<div>${link(f.path, f.lines[0])}</div>`).join("");
+  return `${main}<details><summary>${files.length === 1 ? "1 file" : `All ${files.length} files`} found by the scan</summary>${all}</details>`;
+}
+
+function renderHeader() {
+  const s = DATA.source || {};
+  const ks = DATA.kinds;
+  const sum = (f) => ks.filter(f).length;
+  const active = ks.filter(e => e.status !== "removed");
+  const stats = [
+    [active.reduce((n, e) => n + 1 + (e.related || []).length, 0), "kinds in use"],
+    [sum(e => e.detected && e.detected.registryName && e.status === "active"), "named in the registry and used"],
+    [sum(e => e.detected && !e.detected.registryName && e.detected.via.includes("literal")), "written only as plain numbers"],
+    [sum(e => e.tagOnly), "only inside tags or addresses"],
+    [sum(e => e.status === "unused"), "in the registry but unused"],
+  ];
+  if (sum(e => e.needsReview)) stats.push([sum(e => e.needsReview), "new, waiting for review"]);
+  document.getElementById("summary").innerHTML = stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  if (s.commit) {
+    document.getElementById("src").innerHTML =
+      `<span>Checked against <b><a href="https://github.com/${esc(s.repo)}/commit/${esc(s.commit)}">${esc(s.repo)}@${esc(s.commit.slice(0, 7))}</a></b> (${esc(s.commitDate)})</span>` +
+      `<span>Scanned <b>${esc(s.scannedAt)}</b></span>` +
+      (s.filesScanned ? `<span><b>${s.filesScanned}</b> source files</span>` : "") +
+      (s.registryFile ? `<span>Registry: ${link(s.registryFile)}</span>` : "");
+  }
+}
+
+function renderCleanup() {
+  const items = [];
+  const byTag = t => DATA.kinds.filter(e => tagsFor(e).includes(t)).map(e => e.kind);
+  const list = a => a.map(k => `<b>${k}</b>`).join(", ");
+  const nw = byTag("new"), rm = byTag("removed"), un = byTag("unused"), to = byTag("tagonly");
+  const lit = DATA.kinds.filter(e => e.status !== "removed" && e.detected && e.detected.via.includes("literal"));
+  const litOnly = lit.filter(e => !e.detected.registryName).map(e => e.kind);
+  const litAlso = lit.filter(e => e.detected.registryName).map(e => e.kind);
+  if (nw.length) items.push(`${list(nw)} ${nw.length === 1 ? "was" : "were"} found by the scanner and still ${nw.length === 1 ? "needs" : "need"} a description.`);
+  if (rm.length) items.push(`${list(rm)} ${rm.length === 1 ? "is" : "are"} no longer used anywhere in the code.`);
+  if (un.length) items.push(`${list(un)} ${un.length === 1 ? "is" : "are"} in the registry, but nothing uses ${un.length === 1 ? "it" : "them"}.`);
+  if (to.length) items.push(`${list(to)} ${to.length === 1 ? "is" : "are"} only used inside tags and addresses. No events of ${to.length === 1 ? "that kind" : "those kinds"} are fetched or published.`);
+  if (litOnly.length) items.push(`${list(litOnly)} ${litOnly.length === 1 ? "is" : "are"} written only as plain numbers, with no registry name. Adding them to the registry would put every kind in one place, which helps if <code>@conduit/core</code> is published.`);
+  if (litAlso.length) items.push(`${list(litAlso)} ${litAlso.length === 1 ? "has" : "have"} a registry name, but some code still compares against the plain number.`);
+  document.getElementById("cleanup").innerHTML = items.map(i => `<li>${i}</li>`).join("");
+  document.getElementById("notes").hidden = !items.length;
+}
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const groupsEl = document.getElementById("groups");
+  let shown = 0;
+  groupsEl.innerHTML = "";
+  for (const g of DATA.groups) {
+    const rows = DATA.kinds.filter(e => e.group === g.id || (g.id === "review" && !DATA.groups.some(x => x.id === e.group)))
+      .filter(e => filter === "all" || (filter === "literal" ? tagsFor(e).includes("literal") : isCleanup(e)))
+      .filter(e => !q || [e.kind, (e.related || []).join(" "), e.name, e.nip, e.use, (e.mainFiles || []).join(" "), ((e.detected && e.detected.files) || []).map(f => f.path).join(" ")].join(" ").toLowerCase().includes(q));
+    if (!rows.length) continue;
+    shown += rows.length;
+    const sec = document.createElement("section");
+    sec.className = "group";
+    sec.innerHTML = `
+      <div class="group-head"><h2>${esc(g.title)}</h2><small>${esc(g.note)}</small></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Kind</th><th>Name</th><th>NIP / spec</th><th>What it's for here</th><th>Main code</th></tr></thead>
+        <tbody>${rows.map(e => `
+          <tr class="${e.status === "removed" ? "is-removed" : ""}" id="kind-${e.kind}">
+            <td class="kind">${e.kind}${e.related ? `<span class="sub">${e.related.join(" · ")}</span>` : ""}</td>
+            <td class="name">${esc(e.name)}<div class="tags">${tagsFor(e).map(t => `<span class="tag t-${t}">${TAG_LABEL[t]}</span>`).join("")}</div></td>
+            <td class="nip">${esc(e.nip)}</td>
+            <td class="use">${e.use ? esc(e.use) : `<span class="needs">Not described yet.</span>`}${e.status === "removed" && e.removedOn ? ` <span class="needs">Not found in the code since ${esc(e.removedOn)}.</span>` : ""}</td>
+            <td class="files">${filesCell(e)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>`;
+    groupsEl.appendChild(sec);
+  }
+  const total = DATA.kinds.length;
+  document.getElementById("count").textContent = `${shown} of ${total} rows`;
+  document.getElementById("empty").hidden = shown > 0;
+}
+
+document.getElementById("q").addEventListener("input", () => DATA && render());
+document.querySelectorAll(".chip-btn").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip-btn").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  if (DATA) render();
+}));
+
+fetch("data/kinds.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(d => { DATA = d; renderHeader(); renderCleanup(); render(); })
+  .catch(err => {
+    document.getElementById("groups").innerHTML = "";
+    const el = document.getElementById("error");
+    el.hidden = false;
+    el.textContent = `Could not load data/kinds.json (${err.message}). If you opened this file directly, serve the folder instead, for example with "npx serve".`;
+  });
+</script>
+</body>
+</html>

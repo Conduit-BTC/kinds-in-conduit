@@ -1,0 +1,1757 @@
+{
+  "groups": [
+    {
+      "id": "review",
+      "title": "Needs review",
+      "note": "Found by the scanner and not described yet"
+    },
+    {
+      "id": "commerce",
+      "title": "Commerce",
+      "note": "Products, shipping, orders and receipts"
+    },
+    {
+      "id": "messaging",
+      "title": "Private messaging",
+      "note": "Chat, files and the encryption layers orders travel in"
+    },
+    {
+      "id": "identity",
+      "title": "Identity, social and trust",
+      "note": "Profiles, follows, reports and saved settings"
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "note": "Zaps and wallet connections"
+    },
+    {
+      "id": "network",
+      "title": "Network, media, sign-in and app identity",
+      "note": "Relays, Blossom media, signers and NIP-89"
+    }
+  ],
+  "kinds": [
+    {
+      "kind": 30402,
+      "order": 1,
+      "group": "commerce",
+      "name": "Product listing",
+      "nip": "NIP-99",
+      "use": "Merchant products. Merchants write them, shoppers read them, and products are cached locally. This is the most-referenced kind.",
+      "mainFiles": [
+        "packages/core/src/protocol/catalog/",
+        "packages/core/src/engine/merchant/product-event-drafts.ts",
+        "packages/core/src/platform-web/storage-dexie/merchant-inventory.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "PRODUCT",
+        "via": [
+          "address",
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 32,
+        "files": [
+          {
+            "path": "packages/core/src/engine/catalog/commerce.ts",
+            "lines": [
+              1342,
+              1651,
+              1792,
+              2096,
+              2183,
+              2343,
+              2353,
+              2599,
+              3105
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/catalog/product-cache.ts",
+            "lines": [
+              1032,
+              1073,
+              1328
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/catalog/product-reads.ts",
+            "lines": [
+              424,
+              763
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/catalog/product-reference.ts",
+            "lines": [
+              11,
+              36,
+              39,
+              64,
+              78,
+              81
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/fulfilment/acceptance-publication.ts",
+            "lines": [
+              52,
+              54
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/local-product-shipping-delivery.ts",
+            "lines": [
+              179
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/merchant-listing-delivery.ts",
+            "lines": [
+              164,
+              254,
+              294
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/merchant-order-acceptance.ts",
+            "lines": [
+              201
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-deletion-delivery.ts",
+            "lines": [
+              87,
+              599
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-editor.ts",
+            "lines": [
+              121,
+              126,
+              436
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-event-drafts.ts",
+            "lines": [
+              76,
+              257
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-publishing.ts",
+            "lines": [
+              184,
+              604,
+              614,
+              930
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-staged-repair.ts",
+            "lines": [
+              26
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/nip89-app-identity.ts",
+            "lines": [
+              67,
+              89
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/relay-publish.ts",
+            "lines": [
+              428
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/checkout-payment.ts",
+            "lines": [
+              187
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/local-product-stock.ts",
+            "lines": [
+              84,
+              95
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/local-product-write.ts",
+            "lines": [
+              88,
+              91
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/merchant-inventory.ts",
+            "lines": [
+              74,
+              527
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage/product-stock-store.ts",
+            "lines": [
+              252
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/cart/cart-model.ts",
+            "lines": [
+              756
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/local-product-write-rules.ts",
+            "lines": [
+              68,
+              75
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/order-stock-fulfillment.ts",
+            "lines": [
+              58
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-deletion.ts",
+            "lines": [
+              7,
+              76,
+              84,
+              87,
+              100,
+              101
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-delivery.ts",
+            "lines": [
+              37,
+              109
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-event.ts",
+            "lines": [
+              42,
+              168,
+              178,
+              946,
+              1048
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-listing-delivery-family.ts",
+            "lines": [
+              21
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-publishing-rules.ts",
+            "lines": [
+              35,
+              256
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/local-product-shipping-job.ts",
+            "lines": [
+              26
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/shipping-policy-quote.ts",
+            "lines": [
+              636,
+              648
+            ]
+          },
+          {
+            "path": "templates/sell/src/routes/products.tsx",
+            "lines": [
+              859,
+              1629
+            ]
+          },
+          {
+            "path": "templates/shop/scripts/sample-product.ts",
+            "lines": [
+              17,
+              44
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 30405,
+      "order": 2,
+      "group": "commerce",
+      "name": "Product collection",
+      "nip": "Gamma / Open Markets",
+      "tagOnly": true,
+      "use": "Products point to collections with a tags (30405:…). The code reads and writes those links but never fetches the collection events.",
+      "mainFiles": [
+        "packages/core/src/protocol/catalog/product-event.ts",
+        "packages/core/src/protocol/catalog/product-schema.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "PRODUCT_COLLECTION",
+        "via": [
+          "address",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 2,
+        "files": [
+          {
+            "path": "packages/core/src/engine/merchant/product-event-drafts.ts",
+            "lines": [
+              189
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-event.ts",
+            "lines": [
+              371,
+              428
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 30406,
+      "order": 3,
+      "group": "commerce",
+      "name": "Shipping option",
+      "nip": "Gamma / Open Markets",
+      "use": "Shipping options and the merchant's shipping policy (d-tags conduit-default and conduit-shipping-policy). Orders refer to them by address.",
+      "mainFiles": [
+        "packages/core/src/protocol/shipping/",
+        "packages/core/src/engine/catalog/shipping.ts",
+        "packages/core/src/protocol/orders/order-schema.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "SHIPPING_OPTION",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 9,
+        "files": [
+          {
+            "path": "packages/core/src/engine/catalog/shipping.ts",
+            "lines": [
+              161,
+              200,
+              282,
+              304,
+              1279,
+              1386
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/local-product-shipping-delivery.ts",
+            "lines": [
+              127,
+              168
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/local-product-write.ts",
+            "lines": [
+              57,
+              64
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-event.ts",
+            "lines": [
+              371
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/orders/order-schema.ts",
+            "lines": [
+              191
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/model.ts",
+            "lines": [
+              40
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/shipping-option.ts",
+            "lines": [
+              50,
+              154,
+              357,
+              367
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/shipping-policy-model.ts",
+            "lines": [
+              272,
+              312
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/shipping-policy-quote.ts",
+            "lines": [
+              160,
+              624
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 16,
+      "order": 4,
+      "group": "commerce",
+      "name": "Order message",
+      "nip": "Gamma / Open Markets",
+      "use": "Orders, order status updates and replies. They're sent as private messages, gift-wrapped (kind 1059).",
+      "mainFiles": [
+        "packages/core/src/engine/shop/order-publish.ts",
+        "packages/core/src/engine/shop/checkout-session/",
+        "packages/core/src/engine/merchant/merchant-order-publish.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "ORDER",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 12,
+        "files": [
+          {
+            "path": "packages/core/src/engine/merchant/merchant-order-publish.ts",
+            "lines": [
+              121,
+              187,
+              193,
+              350
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-delivery.ts",
+            "lines": [
+              1107,
+              1314
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-primitives.ts",
+            "lines": [
+              192,
+              247,
+              498
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-routing.ts",
+            "lines": [
+              887
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/nip89-app-identity.ts",
+            "lines": [
+              66,
+              88
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/checkout-session/pay-now.ts",
+            "lines": [
+              319,
+              323
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/checkout-session/place-order.ts",
+            "lines": [
+              195,
+              199
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/guest-order-identity.ts",
+            "lines": [
+              83
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/order-publish.ts",
+            "lines": [
+              137,
+              254,
+              515,
+              778,
+              782
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/order-tracking/reply.ts",
+            "lines": [
+              22,
+              26
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/commerce-message-codec.ts",
+            "lines": [
+              250,
+              291
+            ]
+          },
+          {
+            "path": "templates/shop/src/routes/messages.tsx",
+            "lines": [
+              544,
+              577
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 17,
+      "order": 5,
+      "group": "commerce",
+      "name": "Payment receipt",
+      "nip": "Gamma / Open Markets",
+      "use": "A payment receipt for an order, sent as a private message. The message decoder recognises it by its payment, order and amount tags.",
+      "mainFiles": [
+        "packages/core/src/protocol/messaging/commerce-message-codec.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "literal"
+        ],
+        "libraryNames": [],
+        "fileCount": 1,
+        "files": [
+          {
+            "path": "packages/core/src/protocol/messaging/commerce-message-codec.ts",
+            "lines": [
+              415
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 5,
+      "order": 6,
+      "group": "commerce",
+      "name": "Deletion",
+      "nip": "NIP-09",
+      "use": "Removing products and shipping options. Deletion events are also checked during order acceptance and when reading the product cache.",
+      "mainFiles": [
+        "packages/core/src/protocol/catalog/product-deletion.ts",
+        "packages/core/src/engine/catalog/shipping.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "DELETION",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 15,
+        "files": [
+          {
+            "path": "packages/core/src/engine/catalog/commerce.ts",
+            "lines": [
+              1407,
+              1413,
+              1553
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/catalog/shipping.ts",
+            "lines": [
+              207,
+              538,
+              604,
+              1287,
+              1427,
+              1462
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/merchant-order-acceptance.ts",
+            "lines": [
+              85
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-event-drafts.ts",
+            "lines": [
+              88
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/product-publishing.ts",
+            "lines": [
+              622,
+              927
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/shopper-trust.ts",
+            "lines": [
+              1052
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/commerce-inbox.ts",
+            "lines": [
+              568
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/nip89-app-identity.ts",
+            "lines": [
+              87
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/local-product-write.ts",
+            "lines": [
+              986
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-deletion.ts",
+            "lines": [
+              174
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-event.ts",
+            "lines": [
+              59
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/catalog/product-publishing-rules.ts",
+            "lines": [
+              36
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/identity/shopper-trust-events.ts",
+            "lines": [
+              266
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/shipping-option.ts",
+            "lines": [
+              169
+            ]
+          },
+          {
+            "path": "templates/sell/src/routes/products.tsx",
+            "lines": [
+              1035
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 14,
+      "order": 1,
+      "group": "messaging",
+      "name": "Chat message",
+      "nip": "NIP-17",
+      "use": "Buyer–merchant chat. Also travels alongside an order message as a readable companion.",
+      "mainFiles": [
+        "packages/core/src/engine/messaging/private-message-primitives.ts",
+        "packages/core/src/engine/messaging/inbox-send.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "DIRECT_MESSAGE",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 5,
+        "files": [
+          {
+            "path": "packages/core/src/engine/messaging/inbox-send.ts",
+            "lines": [
+              116
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-primitives.ts",
+            "lines": [
+              116,
+              121,
+              349,
+              531,
+              730
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/order-publish.ts",
+            "lines": [
+              344
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/commerce-message-codec.ts",
+            "lines": [
+              251
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/private-message.ts",
+            "lines": [
+              226
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 15,
+      "order": 2,
+      "group": "messaging",
+      "name": "File message",
+      "nip": "NIP-17",
+      "use": "Encrypted file attachments in chat. The file sits on a Blossom server and the event holds its link and hashes.",
+      "mainFiles": [
+        "packages/core/src/protocol/messaging/private-file-message.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "literal"
+        ],
+        "libraryNames": [],
+        "fileCount": 3,
+        "files": [
+          {
+            "path": "packages/core/src/engine/messaging/inbox-send.ts",
+            "lines": [
+              116
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/commerce-message-codec.ts",
+            "lines": [
+              268
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/private-file-message.ts",
+            "lines": [
+              31,
+              67
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 13,
+      "order": 3,
+      "group": "messaging",
+      "name": "Seal",
+      "nip": "NIP-59",
+      "use": "The signed, encrypted layer that wraps an inner message. Guest orders use it too.",
+      "mainFiles": [
+        "packages/core/src/engine/messaging/private-message-primitives.ts",
+        "packages/core/src/engine/shop/guest-order-identity.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "SEAL",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 2,
+        "files": [
+          {
+            "path": "packages/core/src/engine/messaging/private-message-primitives.ts",
+            "lines": [
+              285,
+              357,
+              407
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/guest-order-identity.ts",
+            "lines": [
+              94
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1059,
+      "order": 4,
+      "group": "messaging",
+      "name": "Gift wrap",
+      "nip": "NIP-59",
+      "use": "The outer wrapper that actually goes to relays for every private message and order. Order delivery and retries are built around it.",
+      "mainFiles": [
+        "packages/core/src/engine/runtime/relay-publish.ts",
+        "packages/core/src/engine/runtime/order-relay-delivery.ts",
+        "packages/core/src/engine/messaging/commerce-inbox.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "GIFT_WRAP",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 8,
+        "files": [
+          {
+            "path": "packages/core/src/engine/messaging/commerce-inbox.ts",
+            "lines": [
+              459
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-delivery.ts",
+            "lines": [
+              129
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-primitives.ts",
+            "lines": [
+              309,
+              391
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/order-relay-delivery.ts",
+            "lines": [
+              240,
+              268,
+              352
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/protected-inbox-read.ts",
+            "lines": [
+              216
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/relay-publish.ts",
+            "lines": [
+              290,
+              921,
+              1423
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/relay/relay-reader.ts",
+            "lines": [
+              778
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/inbox-store-model.ts",
+            "lines": [
+              43
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 4,
+      "order": 5,
+      "group": "messaging",
+      "name": "Legacy direct message",
+      "nip": "NIP-04",
+      "readOnly": true,
+      "use": "Read only, for older inboxes. It's still displayed and marked as nip04 in the inbox.",
+      "mainFiles": [
+        "packages/core/src/engine/messaging/commerce-inbox.ts",
+        "packages/core/src/protocol/messaging/cached-direct-message.ts",
+        "packages/core/src/platform-web/storage-dexie/commerce-inbox-store.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "DM_LEGACY",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 5,
+        "files": [
+          {
+            "path": "packages/core/src/engine/messaging/commerce-inbox.ts",
+            "lines": [
+              418,
+              431,
+              460,
+              537
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-primitives.ts",
+            "lines": [
+              444
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/protected-inbox-read.ts",
+            "lines": [
+              216
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/commerce-inbox-store.ts",
+            "lines": [
+              223
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/cached-direct-message.ts",
+            "lines": [
+              13
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 10050,
+      "order": 6,
+      "group": "messaging",
+      "name": "Private-message inbox relays",
+      "nip": "NIP-17",
+      "use": "The recipient's preferred relays for private messages. Orders are routed using the merchant's signed 10050 event.",
+      "mainFiles": [
+        "packages/core/src/engine/messaging/private-message-delivery.ts",
+        "packages/core/src/engine/account/account-network-mutation.ts",
+        "packages/core/src/protocol/orders/model.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "PRIVATE_MESSAGE_RELAYS",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 11,
+        "files": [
+          {
+            "path": "packages/core/src/engine/account/account-network-local-state.ts",
+            "lines": [
+              511,
+              533,
+              537
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/account-network-mutation.ts",
+            "lines": [
+              592,
+              603,
+              844,
+              1122,
+              1128,
+              1158,
+              1168,
+              1466,
+              1701,
+              1791,
+              1798,
+              1826,
+              1833,
+              1873,
+              1890,
+              1896
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/private-inbox-setup.ts",
+            "lines": [
+              160,
+              233,
+              289
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/inbox-declaration-evidence.ts",
+            "lines": [
+              253
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-delivery.ts",
+            "lines": [
+              854
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/messaging/private-message-routing.ts",
+            "lines": [
+              141,
+              412
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/ports/account-network-mutation-repository.ts",
+            "lines": [
+              10
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/order-relay-delivery.ts",
+            "lines": [
+              285,
+              324
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/messaging/inbox-declaration-resolution.ts",
+            "lines": [
+              152
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/orders/model.ts",
+            "lines": [
+              97
+            ]
+          },
+          {
+            "path": "packages/core/src/react/useAccountNetworkSettings.ts",
+            "lines": [
+              213,
+              362
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 0,
+      "order": 1,
+      "group": "identity",
+      "name": "Profile metadata",
+      "nip": "NIP-01",
+      "use": "Reading and writing profiles. Also an input to the shopper trust check.",
+      "mainFiles": [
+        "packages/core/src/engine/account/profiles.ts",
+        "packages/core/src/engine/account/profile-reads.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "PROFILE",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 7,
+        "files": [
+          {
+            "path": "packages/core/src/engine/account/profile-reads.ts",
+            "lines": [
+              490,
+              718
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/profile-search.ts",
+            "lines": [
+              152,
+              588
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/profiles.ts",
+            "lines": [
+              140
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/shopper-trust.ts",
+            "lines": [
+              86
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/nip89-app-identity.ts",
+            "lines": [
+              64,
+              86
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/identity/shopper-trust-events.ts",
+            "lines": [
+              121
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/kernel/replaceable-safety.ts",
+            "lines": [
+              170
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 3,
+      "order": 2,
+      "group": "identity",
+      "name": "Contact list",
+      "nip": "NIP-02",
+      "use": "Follows: reading, merging and publishing the follow list. Also used in the shopper trust check.",
+      "mainFiles": [
+        "packages/core/src/engine/account/follows.ts",
+        "packages/core/src/engine/merchant/shopper-trust.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "CONTACT_LIST",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 5,
+        "files": [
+          {
+            "path": "packages/core/src/engine/account/follows.ts",
+            "lines": [
+              177,
+              732,
+              819,
+              1184
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/shopper-trust.ts",
+            "lines": [
+              88,
+              784,
+              808,
+              846,
+              865,
+              908,
+              934
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/nip89-app-identity.ts",
+            "lines": [
+              65
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/identity/shopper-trust-events.ts",
+            "lines": [
+              122
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/kernel/replaceable-safety.ts",
+            "lines": [
+              183
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1984,
+      "order": 3,
+      "group": "identity",
+      "name": "Report",
+      "nip": "NIP-56",
+      "readOnly": true,
+      "use": "Read only: reports about a shopper count against their trust score.",
+      "mainFiles": [
+        "packages/core/src/engine/merchant/shopper-trust.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "REPORT",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 1,
+        "files": [
+          {
+            "path": "packages/core/src/engine/merchant/shopper-trust.ts",
+            "lines": [
+              999,
+              1012
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 30078,
+      "order": 4,
+      "group": "identity",
+      "name": "App-specific data",
+      "nip": "NIP-78",
+      "use": "Saved settings: shopper presets (conduit/shopper-presets) and merchant shipping settings.",
+      "mainFiles": [
+        "packages/core/src/engine/account/shopper-presets.ts",
+        "packages/core/src/engine/merchant/merchant-shipping-settings.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "APPLICATION_DATA",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 4,
+        "files": [
+          {
+            "path": "packages/core/src/engine/account/shopper-presets.ts",
+            "lines": [
+              292,
+              393,
+              545
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/merchant/merchant-shipping-settings.ts",
+            "lines": [
+              231,
+              368
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/identity/shopper-presets.ts",
+            "lines": [
+              358
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/shipping/merchant-shipping-settings.ts",
+            "lines": [
+              138
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 9734,
+      "order": 1,
+      "group": "payments",
+      "name": "Zap request",
+      "nip": "NIP-57",
+      "use": "Paying at checkout by zap, and tipping the project.",
+      "mainFiles": [
+        "packages/core/src/engine/shop/checkout-payment.ts",
+        "packages/core/src/engine/shop/project-tip.ts",
+        "packages/core/src/protocol/checkout/lightning-invoice.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "ZAP_REQUEST",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 5,
+        "files": [
+          {
+            "path": "packages/core/src/engine/merchant/shopper-trust.ts",
+            "lines": [
+              91
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/checkout-payment.ts",
+            "lines": [
+              191
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/shop/project-tip.ts",
+            "lines": [
+              86
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/checkout/lightning-invoice.ts",
+            "lines": [
+              946
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/identity/shopper-trust-events.ts",
+            "lines": [
+              181
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 9735,
+      "order": 2,
+      "group": "payments",
+      "name": "Zap receipt",
+      "nip": "NIP-57",
+      "use": "Confirming a payment arrived. Also an input to the shopper trust check.",
+      "mainFiles": [
+        "packages/core/src/engine/wallet/lightning-network.ts",
+        "packages/core/src/engine/merchant/shopper-trust.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "ZAP_RECEIPT",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 4,
+        "files": [
+          {
+            "path": "packages/core/src/engine/merchant/shopper-trust.ts",
+            "lines": [
+              820,
+              832
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/wallet/lightning-network.ts",
+            "lines": [
+              148
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/checkout/lightning-invoice.ts",
+            "lines": [
+              925
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/identity/shopper-trust-events.ts",
+            "lines": [
+              133
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 23194,
+      "related": [
+        23195,
+        13194
+      ],
+      "order": 3,
+      "group": "payments",
+      "name": "Wallet Connect request, response, info",
+      "nip": "NIP-47",
+      "library": true,
+      "use": "Buyers can pay from a connected wallet. These kinds come from a library, so the codebase only spells out 23194, in the merchant app's NIP-89 entry.",
+      "mainFiles": [
+        "packages/core/src/wallets/nwc/",
+        "packages/core/src/engine/runtime/nip89-app-identity.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "literal"
+        ],
+        "libraryNames": [],
+        "fileCount": 1,
+        "files": [
+          {
+            "path": "packages/core/src/engine/runtime/nip89-app-identity.ts",
+            "lines": [
+              85
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 10002,
+      "order": 1,
+      "group": "network",
+      "name": "Relay list",
+      "nip": "NIP-65",
+      "use": "The user's read and write relays. Shown and edited in network settings.",
+      "mainFiles": [
+        "packages/core/src/engine/runtime/relay-list.ts",
+        "packages/core/src/protocol/network/relay-list-events.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "RELAY_LIST",
+        "via": [
+          "literal",
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 15,
+        "files": [
+          {
+            "path": "packages/core/src/engine/account/account-network-local-state.ts",
+            "lines": [
+              475,
+              511,
+              520,
+              524,
+              547
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/account-network-mutation.ts",
+            "lines": [
+              591,
+              601,
+              702,
+              725,
+              786,
+              841,
+              935,
+              1003,
+              1015,
+              1084,
+              1091,
+              1097,
+              1108,
+              1178,
+              1190,
+              1464,
+              1520,
+              1532,
+              1698
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/network-settings-view.ts",
+            "lines": [
+              82,
+              639
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/account/private-inbox-setup.ts",
+            "lines": [
+              208
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/ports/account-network-mutation-repository.ts",
+            "lines": [
+              10
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/owner-relay-list-evidence-store.ts",
+            "lines": [
+              282
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/owner-relay-list-evidence.ts",
+            "lines": [
+              81,
+              132
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/relay-list.ts",
+            "lines": [
+              408
+            ]
+          },
+          {
+            "path": "packages/core/src/engine/runtime/relay-publish.ts",
+            "lines": [
+              422,
+              477,
+              1430,
+              1640
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/storage-dexie/account-network-mutation-repository.ts",
+            "lines": [
+              182
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/kernel/replaceable-safety.ts",
+            "lines": [
+              195
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/network/owner-relay-list-evidence-record.ts",
+            "lines": [
+              121
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/network/relay-list-events.ts",
+            "lines": [
+              54
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/network/relay-plan.ts",
+            "lines": [
+              252
+            ]
+          },
+          {
+            "path": "packages/core/src/react/useAccountNetworkSettings.ts",
+            "lines": [
+              210
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 10063,
+      "order": 2,
+      "group": "network",
+      "name": "Blossom server list",
+      "nip": "BUD-03",
+      "use": "The user's preferred media servers. Taken from nostr-tools as kinds.BlossomServerList.",
+      "mainFiles": [
+        "packages/core/src/protocol/identity/media-server-list.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "library"
+        ],
+        "libraryNames": [
+          "BlossomServerList"
+        ],
+        "fileCount": 1,
+        "files": [
+          {
+            "path": "packages/core/src/protocol/identity/media-server-list.ts",
+            "lines": [
+              22
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 24242,
+      "order": 3,
+      "group": "network",
+      "name": "Blossom upload authorization",
+      "nip": "BUD-01/02",
+      "use": "Signed permission to upload product images and encrypted chat files.",
+      "mainFiles": [
+        "packages/core/src/platform-web/media/product-image-upload.ts",
+        "packages/core/src/engine/messaging/private-file-upload.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "literal"
+        ],
+        "libraryNames": [],
+        "fileCount": 2,
+        "files": [
+          {
+            "path": "packages/core/src/engine/messaging/private-file-upload.ts",
+            "lines": [
+              80
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/media/product-image-upload.ts",
+            "lines": [
+              674
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 22242,
+      "order": 4,
+      "group": "network",
+      "name": "Relay sign-in",
+      "nip": "NIP-42",
+      "use": "Signing in to relays that ask for it with an AUTH challenge.",
+      "mainFiles": [
+        "packages/core/src/platform-web/relay/relay-writer.ts",
+        "packages/core/src/platform-web/relay/relay-executor.ts",
+        "packages/core/src/protocol/kernel/signed-event.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "literal"
+        ],
+        "libraryNames": [],
+        "fileCount": 3,
+        "files": [
+          {
+            "path": "packages/core/src/platform-web/relay/relay-executor.ts",
+            "lines": [
+              728
+            ]
+          },
+          {
+            "path": "packages/core/src/platform-web/relay/relay-writer.ts",
+            "lines": [
+              288
+            ]
+          },
+          {
+            "path": "packages/core/src/protocol/kernel/signed-event.ts",
+            "lines": [
+              155
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 24133,
+      "order": 5,
+      "group": "network",
+      "name": "Remote signer messages",
+      "nip": "NIP-46",
+      "use": "Talking to a remote signer (bunker).",
+      "mainFiles": [
+        "packages/core/src/platform-web/signers/nip46-rpc.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": null,
+        "via": [
+          "literal"
+        ],
+        "libraryNames": [],
+        "fileCount": 1,
+        "files": [
+          {
+            "path": "packages/core/src/platform-web/signers/nip46-rpc.ts",
+            "lines": [
+              17
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 31990,
+      "order": 6,
+      "group": "network",
+      "name": "App handler",
+      "nip": "NIP-89",
+      "tagOnly": true,
+      "use": "Each app's handler details. Only the address is built here, for the client tag stamped on outgoing events. No code publishes or fetches 31990 events.",
+      "mainFiles": [
+        "packages/core/src/protocol/kernel/nip89.ts",
+        "packages/core/src/engine/runtime/nip89-app-identity.ts"
+      ],
+      "status": "active",
+      "detected": {
+        "registryName": "APPLICATION_HANDLER",
+        "via": [
+          "registry"
+        ],
+        "libraryNames": [],
+        "fileCount": 1,
+        "files": [
+          {
+            "path": "packages/core/src/protocol/kernel/nip89.ts",
+            "lines": [
+              38
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": 31989,
+      "order": 7,
+      "group": "network",
+      "name": "App recommendation",
+      "nip": "NIP-89",
+      "use": "In the registry, but nothing uses it.",
+      "mainFiles": [
+        "packages/core/src/protocol/kernel/kinds.ts"
+      ],
+      "status": "unused",
+      "detected": {
+        "registryName": "APPLICATION_RECOMMENDATION",
+        "via": [],
+        "libraryNames": [],
+        "fileCount": 0,
+        "files": []
+      }
+    }
+  ],
+  "source": {
+    "repo": "conduit-BTC/core-commerce",
+    "commit": "2c612ce423a67098a99fa8979b0d26b907b8446a",
+    "commitDate": "2026-12-03",
+    "scannedAt": "2026-12-09",
+    "registryFile": "packages/core/src/protocol/kernel/kinds.ts",
+    "filesScanned": 757
+  }
+}

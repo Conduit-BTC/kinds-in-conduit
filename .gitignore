@@ -1,0 +1,5 @@
+node_modules/
+.nostr-tools/
+source/
+scan-report.md
+_site/

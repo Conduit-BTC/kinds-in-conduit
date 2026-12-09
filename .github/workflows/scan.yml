@@ -1,0 +1,71 @@
+name: Scan core-commerce for Nostr kinds
+
+on:
+  schedule:
+    - cron: "23 7 * * 1" # Mondays, 07:23 UTC
+  workflow_dispatch:
+  # core-commerce can trigger a scan on push with a repository_dispatch
+  # event of this type (see README).
+  repository_dispatch:
+    types: [core-commerce-updated]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: true
+
+env:
+  SOURCE_REPO: ${{ vars.SOURCE_REPO || 'conduit-BTC/core-commerce' }}
+  SOURCE_REF: ${{ vars.SOURCE_REF || 'main' }}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out core-commerce
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ env.SOURCE_REF }}
+          path: source
+          # Only needed if core-commerce is private.
+          token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the nostr-tools version core-commerce uses
+        run: |
+          VERSION=$(node -e 'const p=require("./source/packages/core/package.json"); console.log((p.dependencies||{})["nostr-tools"]||"latest")' 2>/dev/null || echo latest)
+          echo "nostr-tools@$VERSION"
+          npm install --prefix .nostr-tools --no-save --no-audit --no-fund "nostr-tools@$VERSION"
+
+      - name: Scan
+        id: scan
+        run: >
+          node scripts/scan-kinds.mjs
+          --source source
+          --repo "$SOURCE_REPO"
+          --nostr-tools .nostr-tools/node_modules/nostr-tools/lib/esm/kinds.js
+          --report scan-report.md
+
+      - name: Add the report to the run summary
+        run: cat scan-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update a pull request
+        if: steps.scan.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: scan/kinds-update
+          delete-branch: true
+          add-paths: data/kinds.json
+          commit-message: "Update Nostr kinds from core-commerce ${{ steps.scan.outputs.short_sha }}"
+          title: ${{ steps.scan.outputs.new_kinds != '' && format('New Nostr kinds in core-commerce ({0})', steps.scan.outputs.new_kinds) || format('Update Nostr kinds from core-commerce {0}', steps.scan.outputs.short_sha) }}
+          body-path: scan-report.md
+          labels: kinds-update

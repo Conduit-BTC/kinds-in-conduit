@@ -1,0 +1,12 @@
+{
+  "name": "kinds-in-conduit",
+  "private": true,
+  "type": "module",
+  "description": "Reference page of the Nostr event kinds Conduit's core-commerce uses, kept current by a scanner.",
+  "scripts": {
+    "scan": "node scripts/scan-kinds.mjs --source ../core-commerce",
+    "test": "node --test scripts/scan-kinds.test.mjs",
+    "serve": "npx --yes serve ."
+  },
+  "engines": { "node": ">=20" }
+}
