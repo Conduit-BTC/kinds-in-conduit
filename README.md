@@ -1,6 +1,6 @@
 # Nostr kinds in Conduit
 
-A public reference of every Nostr event kind that [core-commerce](https://github.com/conduit-BTC/core-commerce) reads, writes or references: what each kind is for, which NIP or spec defines it, and where the code lives.
+A public reference of every Nostr event kind that [core-commerce](https://github.com/Conduit-BTC/core-commerce) reads, writes or references: what each kind is for, which NIP or spec defines it, and where the code lives.
 
 **Page:** https://conduit-btc.github.io/kinds-in-conduit/
 
@@ -43,11 +43,11 @@ The scanner fills `detected`, `status`, `firstSeen` and `removedOn`. It never ch
 Requires Node 20 or later.
 
 ```bash
-git clone https://github.com/conduit-BTC/core-commerce ../core-commerce
+git clone https://github.com/Conduit-BTC/core-commerce ../core-commerce
 ```
 
 ```bash
-npm install --prefix .nostr-tools --no-save nostr-tools@2.25.5
+npm install --prefix .nostr-tools --no-save nostr-tools@2.26.1
 ```
 
 ```bash
@@ -68,7 +68,7 @@ Run the scanner's tests with `npm test`.
 
 - **Pages:** Settings → Pages → Source: **GitHub Actions**.
 - **Pull requests from the scan:** Settings → Actions → General → Workflow permissions: allow GitHub Actions to create and approve pull requests. At the organization level this may need an org owner.
-- **Optional variables** (Settings → Secrets and variables → Actions → Variables): `SOURCE_REPO` (default `conduit-BTC/core-commerce`) and `SOURCE_REF` (default `main`).
+- **Optional variables** (Settings → Secrets and variables → Actions → Variables): `SOURCE_REPO` (default `Conduit-BTC/core-commerce`) and `SOURCE_REF` (default `main`).
 - **Optional secret:** `SOURCE_REPO_TOKEN`, a read-only token, only if core-commerce becomes private.
 
 ### Scanning on every core-commerce push (optional)
@@ -88,7 +88,7 @@ jobs:
           curl -sS -X POST
           -H "Authorization: Bearer ${{ secrets.KINDS_DISPATCH_TOKEN }}"
           -H "Accept: application/vnd.github+json"
-          https://api.github.com/repos/conduit-BTC/kinds-in-conduit/dispatches
+          https://api.github.com/repos/Conduit-BTC/kinds-in-conduit/dispatches
           -d '{"event_type":"core-commerce-updated"}'
 ```
 

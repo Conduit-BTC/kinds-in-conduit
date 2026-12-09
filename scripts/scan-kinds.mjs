@@ -30,7 +30,7 @@ function parseArgs(argv) {
     dryRun: false,
     roots: ["packages", "apps", "templates"],
     registryName: "EVENT_KINDS",
-    repo: process.env.SOURCE_REPO || "conduit-BTC/core-commerce",
+    repo: process.env.SOURCE_REPO || "Conduit-BTC/core-commerce",
   }
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i]
